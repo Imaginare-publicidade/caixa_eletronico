@@ -26,6 +26,42 @@ int main()
                 printf("Saldo atual: R$%.2f\n", saldo);
                 break;
 
+            case 2:
+                printf("Digite o valor do deposito: R$");
+                scanf("%f", &valor);
+
+                if (valor > 0)
+                {
+                    saldo = saldo + valor;
+                    printf("Deposito realizado.\n");
+                    printf("Saldo atual: R$%.2f\n", saldo);
+                }
+                else
+                {
+                    printf("Valor invalido.\n");
+                }
+                break;
+
+            case 3:
+                printf("Digite o valor do saque: R$");
+                scanf("%f", &valor);
+
+                if (valor <= 0)
+                {
+                    printf("Valor invalido.\n");
+                }
+                else if (valor > saldo)
+                {
+                    printf("Saldo insuficiente.\n");
+                }
+                else
+                {
+                    saldo = saldo - valor;
+                    printf("Saque realizado.\n");
+                    printf("Saldo atual: R$%.2f\n", saldo);
+                }
+                break;
+
             case 0:
                 printf("Encerrando o sistema.\n");
                 break;
