@@ -62,6 +62,61 @@ int main()
                 }
                 break;
 
+            case 4:
+                printf("Digite o valor do emprestimo: R$");
+                scanf("%f", &valor);
+
+                if (valor > 0)
+                {
+                    saldo = saldo + valor;
+                    emprestimo = emprestimo + valor;
+                    printf("Emprestimo aprovado.\n");
+                    printf("Saldo atual: R$%.2f\n", saldo);
+                    printf("Emprestimo em aberto: R$%.2f\n", emprestimo);
+                }
+                else
+                {
+                    printf("Valor invalido.\n");
+                }
+                break;
+
+            case 5:
+                if (emprestimo <= 0)
+                {
+                    printf("Nao existe emprestimo em aberto.\n");
+                }
+                else
+                {
+                    printf("Digite o valor para pagar: R$");
+                    scanf("%f", &valor);
+
+                    if (valor <= 0)
+                    {
+                        printf("Valor invalido.\n");
+                    }
+                    else if (valor > saldo)
+                    {
+                        printf("Saldo insuficiente.\n");
+                    }
+                    else if (valor > emprestimo)
+                    {
+                        printf("Valor maior que o emprestimo em aberto.\n");
+                    }
+                    else
+                    {
+                        saldo = saldo - valor;
+                        emprestimo = emprestimo - valor;
+                        printf("Pagamento realizado.\n");
+                        printf("Saldo atual: R$%.2f\n", saldo);
+                        printf("Emprestimo em aberto: R$%.2f\n", emprestimo);
+                    }
+                }
+                break;
+
+            case 6:
+                printf("Emprestimo em aberto: R$%.2f\n", emprestimo);
+                break;
+
             case 0:
                 printf("Encerrando o sistema.\n");
                 break;
